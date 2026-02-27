@@ -1,7 +1,7 @@
 import uuid
 import ollama
 
-ollama_client = ollama.Client(host="http://localhost:11434")
+ollama_client = ollama.Client(host="http://ollama:11434")
 
 def isValidFile(file):
     if not file.filename.endswith((".txt", ".md")):

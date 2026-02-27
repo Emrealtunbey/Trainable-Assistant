@@ -32,7 +32,6 @@ export default function ChatbotUI() {
   const [isTyping, setIsTyping] = useState(false);
   const [showUploadPanel, setShowUploadPanel] = useState(false);
 
-  // ── /ask ────────────────────────────────────────────────────────────────────
   const sendMessage = async () => {
     const text = input.trim();
     if (!text || isTyping) return;
@@ -75,11 +74,9 @@ export default function ChatbotUI() {
     }
   };
 
-  // ── /upload (from paperclip in ChatInput) ───────────────────────────────────
   const handleFileFromInput = async (file: File) => {
     const msgId = generateId();
 
-    // Show a user message with the attachment badge in "uploading" state
     setMessages((prev) => [
       ...prev,
       {
@@ -93,7 +90,6 @@ export default function ChatbotUI() {
 
     try {
       const data = await uploadFile(file);
-      // Update the attachment badge to success
       setMessages((prev) =>
         prev.map((m) =>
           m.id === msgId
@@ -101,7 +97,7 @@ export default function ChatbotUI() {
             : m
         )
       );
-      // Bot confirms
+
       setMessages((prev) => [
         ...prev,
         {
@@ -131,7 +127,6 @@ export default function ChatbotUI() {
     }
   };
 
-  // ── /upload (from dedicated UploadPanel) ────────────────────────────────────
   const handleUploadFromPanel = async (file: File) => {
     await handleFileFromInput(file);
     setShowUploadPanel(false);

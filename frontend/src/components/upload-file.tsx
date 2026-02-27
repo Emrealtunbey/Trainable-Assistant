@@ -94,7 +94,6 @@ export default function UploadPanel({ onUpload }: UploadPanelProps) {
         </div>
       )}
 
-      {/* Uploading */}
       {status === "uploading" && (
         <div className="upload-status uploading">
           <div className="upload-spinner" />
@@ -102,7 +101,6 @@ export default function UploadPanel({ onUpload }: UploadPanelProps) {
         </div>
       )}
 
-      {/* Success */}
       {status === "success" && (
         <div className="upload-status success">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round">
@@ -117,7 +115,6 @@ export default function UploadPanel({ onUpload }: UploadPanelProps) {
         </div>
       )}
 
-      {/* Error */}
       {status === "error" && (
         <div className="upload-status error">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round">

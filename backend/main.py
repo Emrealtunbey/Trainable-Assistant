@@ -8,12 +8,9 @@ from functions import chunk_text, embed_and_search, embed_and_store_chunks, get_
 
 app = FastAPI()
 
-CORSOrigins = [
-    "http://localhost:5173"
-]
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=CORSOrigins, 
+    allow_origins=["*"], 
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],

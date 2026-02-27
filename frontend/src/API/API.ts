@@ -1,8 +1,5 @@
-const BASE_URL = "http://localhost:8000"; // ← change to your API base URL
+const BASE_URL = "http://localhost:8000";
 
-// ── /ask ─────────────────────────────────────────────────────────────────────
-// Backend schema: schemas.userInput  →  { userInput: string }
-// Backend response:                  →  { answer: string, "context chunk": string }
 export interface AskResponse {
   answer: string;
   "context chunk": string;
@@ -12,7 +9,7 @@ export async function askQuestion(text: string): Promise<AskResponse> {
   const response = await fetch(`${BASE_URL}/ask`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ userInput: text }), // matches schemas.userInput field
+    body: JSON.stringify({ userInput: text }),
   });
 
   if (!response.ok) {
@@ -23,10 +20,7 @@ export async function askQuestion(text: string): Promise<AskResponse> {
   return response.json();
 }
 
-// ── /upload ───────────────────────────────────────────────────────────────────
-// Backend accepts:  multipart/form-data  field name "file"
-// Backend allows:   .txt and .md only (validated by isValidFile)
-// Backend returns:  { status: "success", filename: string }
+
 export interface UploadResponse {
   status: "success";
   filename: string;
@@ -34,7 +28,7 @@ export interface UploadResponse {
 
 export async function uploadFile(file: File): Promise<UploadResponse> {
   const formData = new FormData();
-  formData.append("file", file); // field name must be "file" to match UploadFile param
+  formData.append("file", file);
 
   const response = await fetch(`${BASE_URL}/upload`, {
     method: "POST",
