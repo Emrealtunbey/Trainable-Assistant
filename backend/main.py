@@ -1,4 +1,5 @@
 from fastapi import FastAPI, HTTPException ,UploadFile 
+from fastapi.middleware.cors import CORSMiddleware
 import schemas
 import chromadb
 from chromadb.config import Settings
@@ -6,6 +7,18 @@ import uvicorn
 from functions import chunk_text, embed_and_search, embed_and_store_chunks, get_model_response, isValidFile
 
 app = FastAPI()
+
+CORSOrigins = [
+    "http://localhost:5173"
+]
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=CORSOrigins, 
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
 
 client = chromadb.Client(Settings(
     persist_directory="./chroma_data",

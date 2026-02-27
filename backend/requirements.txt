@@ -1,1 +1,6 @@
 python-multipart
+fastapi
+chromadb
+uvicorn
+ollama
+uuid

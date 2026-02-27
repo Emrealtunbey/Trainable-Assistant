@@ -10,7 +10,7 @@ def isValidFile(file):
 
 def chunk_text(text):
     chunks=[]
-    chunkSize = 600
+    chunkSize = 800
     overlap = 200
     for i in range(0, len(text), chunkSize-overlap):
         chunks.append(text[i:i + chunkSize])
